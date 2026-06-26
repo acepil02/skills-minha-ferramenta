@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: acepil-skills-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: skills
+      POSTGRES_PASSWORD: skills
+      POSTGRES_DB: crm_test
+      TZ: America/Sao_Paulo
+      PGTZ: America/Sao_Paulo
+    ports:
+      - "5433:5432"
+    volumes:
+      - skills_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skills -d crm_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  skills_pgdata:
